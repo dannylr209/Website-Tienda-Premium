@@ -35,7 +35,7 @@
 </section>
 <!-- Main Checkout Content: 2 Columns Bento Layout -->
 <div class="max-w-7xl mx-auto w-full px-margin-mobile lg:px-margin-desktop py-space-xl">
-<form class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start" id="checkout-form" onsubmit="handleCheckout(event)">
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start" data-netlify="true" id="checkout-form" method="POST" name="checkout" onsubmit="fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(this)).toString()}).catch(function(){}); handleCheckout(event)"><input name="form-name" type="hidden" value="checkout"/>
 <!-- LEFT COLUMN: Contact, Shipping, Payment, Guarantee (7 cols) -->
 <div class="lg:col-span-7 flex flex-col gap-space-xl min-w-0">
 <!-- SECTION A: Contact Info & FEL Guatemala -->
@@ -63,7 +63,7 @@
 </label>
 <div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2.5 transition-all focus-within:bg-surface-container-lowest focus-within:shadow-sm">
 <span class="material-symbols-outlined text-outline text-title-lg mr-2">mail</span>
-<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="contact-email" placeholder="tu-nombre@ejemplo.com" required="" type="email" value="alejandro.castillo@auraprive.gt"/>
+<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="contact-email" name="correo-electr-nico-para-factur" placeholder="tu-nombre@ejemplo.com" required="" type="email" value="alejandro.castillo@auraprive.gt"/>
 </div>
 </div>
 <div class="flex flex-col gap-1.5">
@@ -73,19 +73,19 @@
 </label>
 <div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2.5 transition-all focus-within:bg-surface-container-lowest focus-within:shadow-sm">
 <span class="material-symbols-outlined text-outline text-title-lg mr-2">badge</span>
-<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none uppercase" id="contact-nit" placeholder="Ej. 10482910-K o C/F" required="" type="text" value="10482910-K"/>
+<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none uppercase" id="contact-nit" name="nit-identificaci-n-fiscal-c-f" placeholder="Ej. 10482910-K o C/F" required="" type="text" value="10482910-K"/>
 </div>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="contact-tax-name">Nombre para Facturación Electrónica *</label>
 <div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2.5 transition-all focus-within:bg-surface-container-lowest focus-within:shadow-sm">
 <span class="material-symbols-outlined text-outline text-title-lg mr-2">receipt_long</span>
-<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="contact-tax-name" placeholder="Nombre individual o Razón Social" required="" type="text" value="Alejandro Castillo V."/>
+<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="contact-tax-name" name="nombre-para-facturaci-n-electr" placeholder="Nombre individual o Razón Social" required="" type="text" value="Alejandro Castillo V."/>
 </div>
 </div>
 </div>
 <label class="flex items-start gap-space-sm cursor-pointer mt-space-xs group">
-<input checked="" class="mt-1 w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<input checked="" class="mt-1 w-4 h-4 accent-primary rounded cursor-pointer" name="acepto" type="checkbox"/>
 <span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
               Afiliarme a <strong class="text-on-surface">Aura Privé Concierge</strong>: recibir invitaciones a catálogos confidenciales, lanzamientos de alta relojería y beneficios sin costo.
             </span>
@@ -105,19 +105,19 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-xs">
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-name">Nombre y Apellido de Quien Recibe *</label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-name" placeholder="Nombre completo" required="" type="text" value="Alejandro Castillo Villagrán"/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-name" name="nombre-y-apellido-de-quien-rec" placeholder="Nombre completo" required="" type="text" value="Alejandro Castillo Villagrán"/>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-phone">Teléfono Móvil (WhatsApp Activo) *</label>
 <div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2.5 transition-all focus-within:bg-surface-container-lowest">
 <span class="font-label-md text-label-md text-on-surface-variant font-semibold mr-2">+502</span>
-<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="ship-phone" placeholder="5544 3322" required="" type="tel" value="4150 9876"/>
+<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="ship-phone" name="tel-fono-m-vil-whatsapp-activo" placeholder="5544 3322" required="" type="tel" value="4150 9876"/>
 </div>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-dept">Departamento *</label>
 <div class="relative">
-<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none focus:bg-surface-container-lowest" id="ship-dept" onchange="updateDeliveryZones(this.value)">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none focus:bg-surface-container-lowest" id="ship-dept" name="departamento" onchange="updateDeliveryZones(this.value)">
 <option selected="" value="Guatemala">Guatemala</option>
 <option value="Sacatepéquez">Sacatepéquez (Antigua Guatemala)</option>
 <option value="Quetzaltenango">Quetzaltenango (Xela)</option>
@@ -132,7 +132,7 @@
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-zone">Zona / Sector Exclusivo *</label>
 <div class="relative">
-<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none focus:bg-surface-container-lowest" id="ship-zone">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none focus:bg-surface-container-lowest" id="ship-zone" name="zona-sector-exclusivo">
 <option selected="" value="Zona 10">Zona 10 — Zona Viva / Oakland</option>
 <option value="Zona 14">Zona 14 — La Cañada / Las Conchas</option>
 <option value="Zona 15">Zona 15 — Vista Hermosa I, II, III</option>
@@ -145,11 +145,11 @@
 </div>
 <div class="flex flex-col gap-1.5 md:col-span-2">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-address">Dirección de Entrega Exacta *</label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-address" placeholder="Avenida, calle, condominio o edificio corporativo" required="" type="text" value="12 Calle 2-04, Edificio Terra Esperanza, Nivel 14"/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-address" name="direcci-n-de-entrega-exacta" placeholder="Avenida, calle, condominio o edificio corporativo" required="" type="text" value="12 Calle 2-04, Edificio Terra Esperanza, Nivel 14"/>
 </div>
 <div class="flex flex-col gap-1.5 md:col-span-2">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="ship-notes">Indicaciones para Seguridad o Conserjería (Opcional)</label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-notes" placeholder="Ej. Dejar con recepción de torre ejecutiva o llamar al arribar" type="text" value="Anunciar en garita principal. Cita previa con mayordomía."/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="ship-notes" name="indicaciones-para-seguridad-o-" placeholder="Ej. Dejar con recepción de torre ejecutiva o llamar al arribar" type="text" value="Anunciar en garita principal. Cita previa con mayordomía."/>
 </div>
 </div>
 <!-- Shipping Method Options (Radio cards) -->
@@ -266,7 +266,7 @@
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="card-number">Número de Tarjeta (Visa, Mastercard, Amex) *</label>
 <div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2.5 transition-all focus-within:bg-surface-container-lowest">
 <span class="material-symbols-outlined text-outline text-title-lg mr-2">credit_card</span>
-<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="card-number" maxlength="19" oninput="updateCardNumber(this.value)" placeholder="4000 1234 5678 4291" required="" type="text" value="4532 •••• •••• 4291"/>
+<input class="w-full bg-transparent text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none" id="card-number" maxlength="19" name="n-mero-de-tarjeta-visa-masterc" oninput="updateCardNumber(this.value)" placeholder="4000 1234 5678 4291" required="" type="text" value="4532 •••• •••• 4291"/>
 <div class="flex items-center gap-1.5 shrink-0 ml-2">
 <span class="text-[10px] bg-primary text-on-primary font-bold px-1.5 py-0.5 rounded">VISA</span>
 <span class="text-[10px] bg-surface-container-high text-on-surface font-bold px-1.5 py-0.5 rounded">MC</span>
@@ -275,19 +275,19 @@
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="card-holder">Nombre en la Tarjeta *</label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="card-holder" oninput="document.getElementById('card-display-name').textContent = (this.value || 'TITULAR').toUpperCase()" placeholder="Tal como aparece en el plástico" required="" type="text" value="Alejandro Castillo"/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" id="card-holder" name="nombre-en-la-tarjeta" oninput="document.getElementById('card-display-name').textContent = (this.value || 'TITULAR').toUpperCase()" placeholder="Tal como aparece en el plástico" required="" type="text" value="Alejandro Castillo"/>
 </div>
 <div class="grid grid-cols-2 gap-space-sm">
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold" for="card-exp">Expiración *</label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest text-center" id="card-exp" maxlength="5" oninput="document.getElementById('card-display-exp').textContent = this.value || 'MM/AA'" placeholder="MM/AA" required="" type="text" value="11/28"/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest text-center" id="card-exp" maxlength="5" name="expiraci-n" oninput="document.getElementById('card-display-exp').textContent = this.value || 'MM/AA'" placeholder="MM/AA" required="" type="text" value="11/28"/>
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center justify-between" for="card-cvv">
 <span>CVV *</span>
 <span class="material-symbols-outlined text-outline text-label-sm cursor-help" title="Código de 3 o 4 dígitos al reverso">help</span>
 </label>
-<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest text-center" id="card-cvv" maxlength="4" placeholder="•••" required="" type="password" value="842"/>
+<input class="bg-surface-container-low px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest text-center" id="card-cvv" maxlength="4" name="cvv-help" placeholder="•••" required="" type="password" value="842"/>
 </div>
 </div>
 <!-- VisaCuotas Selector Feature -->
@@ -301,7 +301,7 @@
 </div>
 <p class="font-body-sm text-body-sm text-on-surface-variant">Difiere tu compra con tarjetas de crédito emitidas en Guatemala</p>
 <div class="relative mt-2">
-<select class="w-full appearance-none bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none shadow-sm" id="cuotas-plan" onchange="updateCuotasDisplay(this.value)">
+<select class="w-full appearance-none bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg px-3 py-2.5 pr-8 cursor-pointer focus:outline-none shadow-sm" id="cuotas-plan" name="financiamiento-visacuotas-mast" onchange="updateCuotasDisplay(this.value)">
 <option value="1">Pago de Contado (1 Cuota) — Q. 8,900.00</option>
 <option value="3">3 VisaCuotas sin intereses de Q. 2,966.67 / mes</option>
 <option value="6">6 VisaCuotas sin intereses de Q. 1,483.33 / mes</option>
@@ -486,7 +486,7 @@
 <span class="text-secondary font-bold text-label-sm" id="promo-status-label">Aplicado (- Q.500)</span>
 </label>
 <div class="flex gap-space-xs">
-<input class="flex-1 bg-surface-container-lowest px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface uppercase font-semibold focus:outline-none" id="promo-code" placeholder="Código de descuento" type="text" value="LUXE15"/>
+<input class="flex-1 bg-surface-container-lowest px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface uppercase font-semibold focus:outline-none" id="promo-code" name="cup-n-de-cortes-a-bono-vipapli" placeholder="Código de descuento" type="text" value="LUXE15"/>
 <button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold transition-colors" onclick="applyPromo()" type="button">
                 Aplicar
               </button>
@@ -801,4 +801,4 @@
       }, 10);
     }, 1200);
   }
-</script></main><footer class="w-full bg-surface-container-low text-on-surface-variant pt-space-xl pb-space-lg"><div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md text-on-surface tracking-tight uppercase font-semibold">AuraLuxe</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Lujo accesible diseñado para trascender. Artesanía contemporánea, piedras de origen ético y envíos seguros a toda Guatemala e internacionalmente.</p><div class="flex items-center gap-space-md text-on-surface-variant"><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">verified_user</span><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">support_agent</span><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">credit_card</span></div></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Explorar Shop</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Nueva Colección</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Alta Joyería Fina</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Relojería Masculina &amp; Femenina</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Ofertas de Temporada</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Atención al Cliente</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="mi-cuenta" href="/mi-cuenta">Rastrear Mi Orden</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Tiempos de Envío en GT</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Garantía y Devoluciones</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Cuotas y Formas de Pago</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Aura Privé</span><p class="font-body-sm text-body-sm text-on-surface-variant">Suscríbete para recibir un 10% de descuento en tu primera compra y acceso exclusivo a prelanzamientos.</p><form class="flex flex-col gap-space-xs mt-space-xs" onsubmit="event.preventDefault(); alert('¡Gracias por unirte a Aura Privé!');"><input class="px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/50 placeholder:text-outline" placeholder="Ingresa tu correo electrónico" required="" type="email"/><button class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" type="submit">Suscribirme</button></form></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="font-body-sm text-body-sm text-outline">© 2025 AuraLuxe Guatemala S.A. Todos los derechos reservados. Precios en Quetzales (Q) y Dólares Americanos (USD).</div><div class="flex items-center gap-space-md text-label-sm font-label-sm text-outline"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">lock</span> Checkout Seguro SSL</span><span>|</span><span>Visa Cuotas</span><span>|</span><span>Mastercard</span><span>|</span><span>Transferencia Bancaria GT</span></div></div></div></footer><script>const cartBtn = document.getElementById('cart-open-btn'); const cartDrawer = document.getElementById('cart-drawer'); const cartOverlay = document.getElementById('cart-drawer-overlay'); const cartClose = document.getElementById('cart-close-btn'); function openCart() { cartOverlay.classList.remove('hidden'); setTimeout(() => { cartOverlay.classList.remove('opacity-0'); cartDrawer.classList.remove('translate-x-full'); }, 10); } function closeCart() { cartDrawer.classList.add('translate-x-full'); cartOverlay.classList.add('opacity-0'); setTimeout(() => { cartOverlay.classList.add('hidden'); }, 300); } if (cartBtn) cartBtn.addEventListener('click', openCart); if (cartClose) cartClose.addEventListener('click', closeCart); if (cartOverlay) cartOverlay.addEventListener('click', closeCart); const searchInput = document.getElementById('global-search-input'); const searchDropdown = document.getElementById('search-dropdown'); if (searchInput && searchDropdown) { searchInput.addEventListener('focus', () => searchDropdown.classList.remove('hidden')); searchInput.addEventListener('blur', () => setTimeout(() => searchDropdown.classList.add('hidden'), 200)); }</script></body></html>
+</script></main><footer class="w-full bg-surface-container-low text-on-surface-variant pt-space-xl pb-space-lg"><div class="max-w-7xl mx-auto px-margin-mobile lg:px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-md text-headline-md text-on-surface tracking-tight uppercase font-semibold">AuraLuxe</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Lujo accesible diseñado para trascender. Artesanía contemporánea, piedras de origen ético y envíos seguros a toda Guatemala e internacionalmente.</p><div class="flex items-center gap-space-md text-on-surface-variant"><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">verified_user</span><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">support_agent</span><span class="material-symbols-outlined cursor-pointer hover:text-on-surface">credit_card</span></div></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Explorar Shop</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Nueva Colección</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Alta Joyería Fina</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Relojería Masculina &amp; Femenina</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="/shop">Ofertas de Temporada</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Atención al Cliente</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="mi-cuenta" href="/mi-cuenta">Rastrear Mi Orden</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Tiempos de Envío en GT</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Garantía y Devoluciones</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="/faq">Cuotas y Formas de Pago</a></div><div class="flex flex-col gap-space-sm"><span class="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">Aura Privé</span><p class="font-body-sm text-body-sm text-on-surface-variant">Suscríbete para recibir un 10% de descuento en tu primera compra y acceso exclusivo a prelanzamientos.</p><form class="flex flex-col gap-space-xs mt-space-xs" data-netlify="true" method="POST" name="checkout-2" onsubmit="fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(this)).toString()}).catch(function(){}); event.preventDefault(); alert('¡Gracias por unirte a Aura Privé!');"><input name="form-name" type="hidden" value="checkout-2"/><input class="px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/50 placeholder:text-outline" name="ingresa-tu-correo-electr-nico" placeholder="Ingresa tu correo electrónico" required="" type="email"/><button class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" type="submit">Suscribirme</button></form></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="font-body-sm text-body-sm text-outline">© 2025 AuraLuxe Guatemala S.A. Todos los derechos reservados. Precios en Quetzales (Q) y Dólares Americanos (USD).</div><div class="flex items-center gap-space-md text-label-sm font-label-sm text-outline"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">lock</span> Checkout Seguro SSL</span><span>|</span><span>Visa Cuotas</span><span>|</span><span>Mastercard</span><span>|</span><span>Transferencia Bancaria GT</span></div></div></div></footer><script>const cartBtn = document.getElementById('cart-open-btn'); const cartDrawer = document.getElementById('cart-drawer'); const cartOverlay = document.getElementById('cart-drawer-overlay'); const cartClose = document.getElementById('cart-close-btn'); function openCart() { cartOverlay.classList.remove('hidden'); setTimeout(() => { cartOverlay.classList.remove('opacity-0'); cartDrawer.classList.remove('translate-x-full'); }, 10); } function closeCart() { cartDrawer.classList.add('translate-x-full'); cartOverlay.classList.add('opacity-0'); setTimeout(() => { cartOverlay.classList.add('hidden'); }, 300); } if (cartBtn) cartBtn.addEventListener('click', openCart); if (cartClose) cartClose.addEventListener('click', closeCart); if (cartOverlay) cartOverlay.addEventListener('click', closeCart); const searchInput = document.getElementById('global-search-input'); const searchDropdown = document.getElementById('search-dropdown'); if (searchInput && searchDropdown) { searchInput.addEventListener('focus', () => searchDropdown.classList.remove('hidden')); searchInput.addEventListener('blur', () => setTimeout(() => searchDropdown.classList.add('hidden'), 200)); }</script></body></html>
